@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuánto se queda Don Fisco · calculadora</title>
+<meta name="description" content="Pon lo que facturas, lo que gastas y lo que no te pagan. Mira cuánto se queda Hacienda en un año, en España y con la franquicia europea.">
+<style>
+:root{color-scheme:dark;--fondo:#0b0709;--panel:#1a1015;--linea:#4a2632;--tinta:#fbf3ee;--suave:#c9b2b4;--oro:#f6c453;--iva:#f0563f;--cuota:#f59e3b;--irpf:#c76bd6;--gasto:#7d8894;--neto:#34d399}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:clamp(1.7rem,4.4vw,2.7rem);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+h2{font-size:1.15rem;margin:0 0 12px}
+p{margin:0 0 12px;max-width:70ch}
+.suave{color:var(--suave)}
+.panel{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:18px;margin-top:16px}
+.palancas{display:grid;gap:16px 28px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.palancas label span{display:flex;justify-content:space-between;gap:12px}
+.palancas small{display:block;color:var(--suave)}
+input[type=range]{width:100%;accent-color:var(--oro);height:28px}
+.si{display:flex;gap:10px;align-items:center;min-height:44px}
+.si input{width:22px;height:22px;accent-color:var(--oro)}
+output,b,td{font-variant-numeric:tabular-nums}
+output{font-weight:700}
+button{font:inherit;font-weight:700;color:var(--tinta);background:transparent;border:1px solid var(--linea);border-radius:10px;padding:8px 16px;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--oro)}
+:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}
+.botones{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.caso{margin-top:18px}
+.caso header{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.caso h3{margin:0;font-size:1.05rem}
+.caso header b{font-size:1.5rem;color:var(--neto)}
+.barra{display:flex;height:52px;border-radius:8px;overflow:hidden;margin-top:6px;background:#000}
+.barra i{display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.9rem;color:#12080b;transition:width .25s;overflow:hidden;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.barra i{transition:none}}
+.tabla{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--linea)}
+th:first-child{text-align:left;font-weight:500}
+thead th{color:var(--suave);font-weight:600}
+tbody i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;background:var(--c)}
+tr.total th,tr.total td{font-weight:800;font-size:1.1rem;border-bottom:0}
+.aviso{border-left:4px solid var(--iva);padding-left:14px}
+a{color:#ffcf7a}
+</style>
+</head>
+<body>
+<main>
+<h1>¿Cuánto se queda Don Fisco de tu trabajo?</h1>
+<p>Pon tus números de un año normal. A la izquierda de la barra está lo que se va; en verde, lo que llega a tu casa. Compara España con el mismo negocio bajo la franquicia de IVA europea y con las cuatro reglas del final del vídeo.</p>
+
+<section class="panel">
+  <h2>Tu negocio</h2>
+  <div class="botones" id="amigos" aria-label="Empezar con uno de los personajes"></div>
+  <div class="palancas" id="palancas"></div>
+</section>
+
+<section class="panel" aria-live="polite">
+  <h2>De cada 1.000 € que te pagan tus clientes</h2>
+  <div id="casos"></div>
+  <p class="aviso" id="aviso" style="margin-top:20px"></p>
+</section>
+
+<section class="panel">
+  <h2>El año entero</h2>
+  <div class="tabla"><table id="tabla"></table></div>
+</section>
+
+<section class="panel suave">
+  <h2 style="color:var(--tinta)">Qué cuenta y qué no</h2>
+  <p>Aplica las reglas de 2027: IVA del 21 %, cuota por ingresos reales con el 31,6 % y la base mínima de cada tramo, y la escala general del IRPF con el mínimo personal de una persona sin hijos. Es un año completo pasada la tarifa plana, en territorio común. No es asesoramiento fiscal.</p>
+  <p>La luz de casa se resta como manda el artículo 30 de la ley del IRPF: el 30 % de la parte del piso que ocupa tu mesa. El coche familiar que también usas para tu vida no se resta nada. Con las cuatro reglas se resta la mitad, sin preguntas.</p>
+  <p>En la franquicia no cobras IVA ni recuperas el que pagas. Suponemos que al particular le mantienes el precio final. La directiva fija un máximo de 85.000 € al año, y cada país puede poner un límite menor. Si no te compensa, la calculadora no te mete en ella.</p>
+  <p>El vídeo dice que a Alex le quedan 299 € de cada 1.000 €. Esa cuenta usa el adelanto trimestral del 19 %; aquí sale el IRPF del año ya cerrado, que es algo menor. También redondea a un 30 % lo que ahorras con la luz; aquí sale el tramo que te toca de verdad. El IVA de una factura que no te pagan lo adelantas igual, salvo que hayas elegido el criterio de caja.</p>
+  <p><a href="https://github.com/mimibeats1364/mil-ensayos-modelos/tree/main/ep008">Código del modelo completo, con los mil autónomos</a>.</p>
+</section>
+</main>
+
+<script id="modelo">
+"use strict";
+/* Las mismas cuentas que autonomo_tax_grinder.py, para un año de un solo negocio. */
+const BRACKETS = [670, 900, 1166.7, 1300, 1500, 1700, 1850, 2030, 2330, 2760, 3190, 3620, 4050, 6000, Infinity];
+const BASES = [653.59, 718.95, 849.67, 950.98, 960.78, 960.78, 1143.79, 1209.15, 1274.51, 1356.21, 1437.91, 1519.61, 1601.31, 1732.03, 1928.1];
+const SCALE = [[12450, 0.19], [20200, 0.24], [35200, 0.3], [60000, 0.37], [300000, 0.45], [Infinity, 0.47]];
+const VAT = 0.21, SOCIAL = 0.316, THRESHOLD = 85000, VATABLE = 0.7, PAPERWORK = 30, WAGE = 1500.33, HOME_SHARE = 0.3;
+const cents = (x) => Math.round((x + 1e-9) * 100) / 100;
+const quota = (month) => cents(BASES[BRACKETS.findIndex((b) => month * 0.93 <= b)] * SOCIAL);
+const scale = (base) => SCALE.reduce((s, [high, rate], i) => s + Math.min(Math.max(base - (i ? SCALE[i - 1][0] : 0), 0), high - (i ? SCALE[i - 1][0] : 0)) * rate, 0);
+function incomeTax(year) {
+  const y = Math.max(year, 0), net = y - Math.min(0.05 * y, 2000);
+  return cents(Math.max(scale(net) - scale(5550), 0));
+}
+/** Un año. p: ventas y gastos al mes sin IVA, particulares y mesa de 0 a 1, luz y coche al mes, impago al año sin IVA, plazo (recupera el IVA perdido). */
+function year(p, rules) {
+  const sold = 12 * p.ventas, lost = Math.min(p.impago, sold), spent = 12 * p.gastos, input = spent * VATABLE * VAT;
+  const worth = VAT * ((sold - lost) * p.particulares - spent * VATABLE) + 12 * PAPERWORK > 0;
+  const free = rules !== "españa" && sold <= THRESHOLD && worth;
+  const gain = free ? 1 + VAT * p.particulares : 1;
+  const base = sold * gain, unpaid = lost * gain, costs = free ? Math.max(spent + input - 12 * PAPERWORK, 0) : spent;
+  const home = 12 * p.luz * p.mesa * HOME_SHARE, car = rules === "reglas" ? 6 * p.coche : 0;
+  const profit = base - unpaid - costs - home - car;
+  const fee = rules === "reglas" && profit / 12 < WAGE ? 0 : 12 * quota(profit / 12);
+  const tax = incomeTax(profit - fee);
+  // en España el IVA de lo no cobrado se adelanta, y solo vuelve si el papeleo sale bien; fuera, no se ingresa hasta cobrar
+  const trapped = !free && rules === "españa" ? lost * VAT : 0, stuck = p.plazo ? 0 : trapped;
+  const vat = free ? 0 : (sold - lost) * VAT - input + stuck;
+  const paid = free ? base - unpaid : (sold - lost) * (1 + VAT), out = free ? costs : spent + input;
+  return { paid, costs: out, vat, fee, tax, net: paid - out - vat - fee - tax, trapped, stuck, home, saved: incomeTax(profit + home - fee) - tax, free };
+}
+if (typeof module !== "undefined") module.exports = { quota, incomeTax, year };
+</script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id), eur = (x, d = 0) => `${x.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always" })} €`;
+const MANDOS = [
+  ["ventas", "Lo que facturas al mes, sin IVA", 0, 8000, 50, eur, ""],
+  ["gastos", "Gastos del negocio al mes, sin IVA", 0, 5000, 10, eur, "Material, seguro, gestoría, programas"],
+  ["particulares", "Clientes que son particulares", 0, 1, 0.05, (x) => `${Math.round(100 * x)} %`, "El resto son empresas"],
+  ["impago", "Facturas que no te pagan al año, sin IVA", 0, 30000, 250, eur, ""],
+  ["luz", "Luz, agua e internet de casa al mes", 0, 400, 5, eur, ""],
+  ["mesa", "Parte de la casa que ocupa tu mesa", 0, 0.5, 0.01, (x) => `${Math.round(100 * x)} %`, "12 de 80 m² son el 15 %"],
+  ["coche", "Coche al mes: gasolina, seguro y taller", 0, 900, 10, eur, "El mismo que usas el domingo"],
+];
+const AMIGOS = {
+  Alex: { ventas: 3700, gastos: 1670, particulares: 1, impago: 0, luz: 100, mesa: 0, coche: 410, plazo: true },
+  Jymmy: { ventas: 3500, gastos: 350, particulares: 0.4, impago: 14000, luz: 100, mesa: 0.15, coche: 0, plazo: false },
+  Rubén: { ventas: 5600, gastos: 800, particulares: 0, impago: 0, luz: 0, mesa: 0, coche: 0, plazo: true },
+};
+const CASOS = [["españa", "España, hoy"], ["europa", "Franquicia europea"], ["reglas", "Las cuatro reglas"]];
+const TROZOS = [["vat", "IVA que ingresas", "var(--iva)"], ["costs", "Gastos del negocio", "var(--gasto)"], ["fee", "Cuota de autónomos", "var(--cuota)"], ["tax", "IRPF", "var(--irpf)"], ["net", "Para ti", "var(--neto)"]];
+let p = { ...AMIGOS.Jymmy };
+$("amigos").innerHTML = Object.keys(AMIGOS).map((n) => `<button type="button" data-n="${n}">Empezar como ${n}</button>`).join("");
+$("palancas").innerHTML = MANDOS.map(([k, label, min, max, step, , nota]) => `<label><span>${label}<output id="o-${k}"></output></span><input type="range" id="${k}" min="${min}" max="${max}" step="${step}"><small>${nota}</small></label>`).join("") + `<label class="si"><input type="checkbox" id="plazo"> Mandas a tiempo el formulario para recuperar el IVA impagado</label>`;
+function pinta() {
+  for (const [k, , , , , f] of MANDOS) { $(k).value = p[k]; $(`o-${k}`).textContent = f(p[k]); }
+  $("plazo").checked = p.plazo;
+  const r = Object.fromEntries(CASOS.map(([k]) => [k, year(p, k)]));
+  $("casos").innerHTML = CASOS.map(([k, name]) => {
+    const y = r[k], of = (v) => (y.paid > 0 ? (1000 * v) / y.paid : 0), ancho = TROZOS.reduce((s, [t]) => s + Math.max(of(y[t]), 0), 0) || 1;
+    return `<div class="caso"><header><h3>${name}</h3><span>Te quedan <b style="${y.net < 0 ? "color:var(--iva)" : ""}">${eur(of(y.net))}</b></span></header><div class="barra" role="img" aria-label="${TROZOS.map(([t, n]) => `${n}: ${eur(of(y[t]))}`).join(", ")}">${TROZOS.map(([t, , c]) => { const v = (100 * Math.max(of(y[t]), 0)) / ancho; return `<i style="width:${v}%;background:${c}">${v > 7 ? eur(of(y[t])) : ""}</i>`; }).join("")}</div></div>`;
+  }).join("");
+  const e = r.españa, dif = r.europa.net - e.net;
+  $("aviso").textContent = [
+    e.trapped > 0 ? `Este año adelantas ${eur(e.trapped)} de IVA que nadie te ha pagado${e.stuck ? ", y los pierdes por llegar tarde al formulario" : ", y los recuperas meses después"}.` : "",
+    e.home > 0 ? `De la luz de casa puedes restar ${eur(e.home / 12, 2)} al mes, que son ${eur(e.saved / 12, 2)} menos de impuestos.` : "",
+    r.europa.free ? `Con la franquicia europea te quedarían ${eur(Math.abs(dif))} ${dif >= 0 ? "más" : "menos"} al año.` : 12 * p.ventas > 85000 ? "Facturas demasiado para la franquicia europea." : "Con estos clientes y gastos, la franquicia europea no te compensa.",
+  ].filter(Boolean).join(" ");
+  $("tabla").innerHTML = `<thead><tr><th></th>${CASOS.map(([, n]) => `<th scope="col">${n}</th>`).join("")}</tr></thead><tbody><tr><th scope="row">Cobras, con IVA</th>${CASOS.map(([k]) => `<td>${eur(r[k].paid)}</td>`).join("")}</tr>${TROZOS.map(([t, n, c]) => `<tr${t === "net" ? ' class="total"' : ""}><th scope="row"><i style="--c:${c}"></i>${n}</th>${CASOS.map(([k]) => `<td>${eur(r[k][t])}</td>`).join("")}</tr>`).join("")}</tbody>`;
+}
+$("palancas").addEventListener("input", (e) => { p[e.target.id] = e.target.type === "checkbox" ? e.target.checked : Number(e.target.value); pinta(); });
+$("amigos").addEventListener("click", (e) => { const n = e.target.dataset.n; if (n) { p = { ...AMIGOS[n] }; pinta(); } });
+pinta();
+</script>
+</body>
+</html>
